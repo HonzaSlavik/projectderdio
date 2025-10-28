@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Dashboard - Derdio</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Project Dashboard</h1>
+            <button id="addProjectBtn" class="btn-primary">+ Add New Project</button>
+        </header>
+
+        <div class="dashboard">
+            <!-- Priority Column -->
+            <div class="column priority-column">
+                <div class="column-header">
+                    <h2>Priority</h2>
+                    <span class="project-count">0 projects</span>
+                </div>
+                <div class="priority-sections">
+                    <div class="priority-section" data-priority="high">
+                        <h3 class="priority-label high">High Priority</h3>
+                        <div class="project-list" id="priority-high"></div>
+                    </div>
+                    <div class="priority-section" data-priority="medium">
+                        <h3 class="priority-label medium">Medium Priority</h3>
+                        <div class="project-list" id="priority-medium"></div>
+                    </div>
+                    <div class="priority-section" data-priority="low">
+                        <h3 class="priority-label low">Low Priority</h3>
+                        <div class="project-list" id="priority-low"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Politics Column -->
+            <div class="column category-column" data-category="politics">
+                <div class="column-header politics">
+                    <h2>Politics</h2>
+                    <span class="project-count">0 projects</span>
+                </div>
+                <div class="project-list" id="politics-projects"></div>
+            </div>
+
+            <!-- Defense Column -->
+            <div class="column category-column" data-category="defense">
+                <div class="column-header defense">
+                    <h2>Defense</h2>
+                    <span class="project-count">0 projects</span>
+                </div>
+                <div class="project-list" id="defense-projects"></div>
+            </div>
+
+            <!-- Society Column -->
+            <div class="column category-column" data-category="society">
+                <div class="column-header society">
+                    <h2>Society</h2>
+                    <span class="project-count">0 projects</span>
+                </div>
+                <div class="project-list" id="society-projects"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Project Modal -->
+    <div id="projectModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Add New Project</h2>
+            <form id="projectForm">
+                <div class="form-group">
+                    <label for="projectName">Project Name:</label>
+                    <input type="text" id="projectName" required>
+                </div>
+                <div class="form-group">
+                    <label for="projectCategory">Category:</label>
+                    <select id="projectCategory" required>
+                        <option value="">Select Category</option>
+                        <option value="politics">Politics</option>
+                        <option value="defense">Defense</option>
+                        <option value="society">Society</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="projectPriority">Priority:</label>
+                    <select id="projectPriority" required>
+                        <option value="">Select Priority</option>
+                        <option value="high">High</option>
+                        <option value="medium">Medium</option>
+                        <option value="low">Low</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="projectStatus">Status:</label>
+                    <select id="projectStatus" required>
+                        <option value="on-track">On Track</option>
+                        <option value="off-track">Off Track</option>
+                        <option value="paused">Paused</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="projectDescription">Description (optional):</label>
+                    <textarea id="projectDescription" rows="3"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Add Project</button>
+                    <button type="button" class="btn-secondary" id="cancelBtn">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
